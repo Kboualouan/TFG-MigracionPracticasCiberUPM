@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=R-CLIENTE — AS 65030
+Comment=Abrir terminal del router cliente
+Exec=xfce4-terminal --title="R-CLIENTE — AS 65030" --command="/usr/local/bin/r-cliente"
+Icon=utilities-terminal
+Terminal=false

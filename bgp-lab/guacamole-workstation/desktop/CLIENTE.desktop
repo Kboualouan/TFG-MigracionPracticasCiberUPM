@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CLIENTE DE PRUEBAS
+Comment=Comprobar el destino del tráfico
+Exec=xfce4-terminal --title="CLIENTE DE PRUEBAS" --command="/usr/local/bin/cliente-bgp"
+Icon=utilities-terminal
+Terminal=false

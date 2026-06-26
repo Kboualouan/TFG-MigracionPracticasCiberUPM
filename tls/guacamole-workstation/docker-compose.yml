@@ -1,0 +1,11 @@
+services:
+  tls-workstation:
+    build: .
+    container_name: tls-guac-workstation
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "5902:5901"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../alumno:/lab

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=R-VÍCTIMA — AS 65010
+Comment=Abrir terminal del router víctima
+Exec=xfce4-terminal --title="R-VÍCTIMA — AS 65010" --command="/usr/local/bin/r-victima"
+Icon=utilities-terminal
+Terminal=false

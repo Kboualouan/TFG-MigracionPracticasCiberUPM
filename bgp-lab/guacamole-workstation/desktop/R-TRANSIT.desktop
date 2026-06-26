@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=R-TRANSIT — AS 65020
+Comment=Abrir terminal del router de tránsito
+Exec=xfce4-terminal --title="R-TRANSIT — AS 65020" --command="/usr/local/bin/r-transit"
+Icon=utilities-terminal
+Terminal=false

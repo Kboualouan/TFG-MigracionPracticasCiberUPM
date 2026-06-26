@@ -1,0 +1,206 @@
+services:
+
+  r-victima:
+    image: frrouting/frr:latest
+    container_name: bgp-r-victima
+    hostname: r-victima
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ./configs/r-victima/daemons:/etc/frr/daemons
+      - ./configs/r-victima/frr.conf:/etc/frr/frr.conf
+      - ./configs/vtysh.conf:/etc/frr/vtysh.conf:ro
+    networks:
+      enlace_victima:
+        ipv4_address: 10.0.12.1
+      lan_legitima:
+        ipv4_address: 172.16.10.1
+    restart: unless-stopped
+
+  r-transit:
+    image: frrouting/frr:latest
+    container_name: bgp-r-transit
+    hostname: r-transit
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ./configs/r-transit/daemons:/etc/frr/daemons
+      - ./configs/r-transit/frr.conf:/etc/frr/frr.conf
+      - ./configs/vtysh.conf:/etc/frr/vtysh.conf:ro
+    networks:
+      enlace_victima:
+        ipv4_address: 10.0.12.2
+      enlace_cliente:
+        ipv4_address: 10.0.23.2
+      enlace_atacante:
+        ipv4_address: 10.0.26.2
+    restart: unless-stopped
+
+  r-cliente:
+    image: frrouting/frr:latest
+    container_name: bgp-r-cliente
+    hostname: r-cliente
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ./configs/r-cliente/daemons:/etc/frr/daemons
+      - ./configs/r-cliente/frr.conf:/etc/frr/frr.conf
+      - ./configs/vtysh.conf:/etc/frr/vtysh.conf:ro
+    networks:
+      enlace_cliente:
+        ipv4_address: 10.0.23.3
+      lan_cliente:
+        ipv4_address: 172.16.30.1
+    restart: unless-stopped
+
+  r-atacante:
+    image: frrouting/frr:latest
+    container_name: bgp-r-atacante
+    hostname: r-atacante
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    volumes:
+      - ./configs/r-atacante/daemons:/etc/frr/daemons
+      - ./configs/r-atacante/frr.conf:/etc/frr/frr.conf
+      - ./configs/vtysh.conf:/etc/frr/vtysh.conf:ro
+    networks:
+      enlace_atacante:
+        ipv4_address: 10.0.26.6
+      lan_atacante:
+        ipv4_address: 172.16.66.1
+    restart: unless-stopped
+
+  servidor-legitimo:
+    image: python:3.12-alpine
+    container_name: bgp-servidor-legitimo
+    hostname: servidor-legitimo
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./servers/legitimo:/web
+    command: >
+      sh -c "
+      ip addr add 10.10.0.10/32 dev lo &&
+      ip route del default 2>/dev/null || true;
+      ip route add default via 172.16.10.1;
+      cd /web &&
+      python3 -m http.server 80 --bind 0.0.0.0
+      "
+    networks:
+      lan_legitima:
+        ipv4_address: 172.16.10.10
+    restart: unless-stopped
+
+  servidor-falso:
+    image: python:3.12-alpine
+    container_name: bgp-servidor-falso
+    hostname: servidor-falso
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./servers/falso:/web
+    command: >
+      sh -c "
+      ip addr add 10.10.0.10/32 dev lo &&
+      ip route del default 2>/dev/null || true;
+      ip route add default via 172.16.66.1;
+      cd /web &&
+      python3 -m http.server 80 --bind 0.0.0.0
+      "
+    networks:
+      lan_atacante:
+        ipv4_address: 172.16.66.10
+    restart: unless-stopped
+
+  cliente:
+    image: alpine:3.20
+    container_name: bgp-cliente
+    hostname: cliente
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command: >
+      sh -c "
+      apk add --no-cache curl traceroute tcpdump iproute2 bind-tools &&
+      ip route del default 2>/dev/null || true;
+      ip route add default via 172.16.30.1;
+      tail -f /dev/null
+      "
+    networks:
+      lan_cliente:
+        ipv4_address: 172.16.30.10
+    restart: unless-stopped
+
+  bgp-workstation:
+    build:
+      context: ./guacamole-workstation
+      dockerfile: Dockerfile
+    container_name: bgp-workstation
+    hostname: bgp-workstation
+    privileged: true
+    environment:
+      - DISPLAY=:1
+    ports:
+      - "5904:5901"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./scenario:/lab/bgp
+    restart: unless-stopped
+    
+networks:
+
+  enlace_victima:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.12.0/24
+          gateway: 10.0.12.254
+  enlace_cliente:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.23.0/24
+          gateway: 10.0.23.254
+  enlace_atacante:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.26.0/24
+          gateway: 10.0.26.254
+  lan_legitima:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.16.10.0/24
+          gateway: 172.16.10.254
+  lan_cliente:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.16.30.0/24
+          gateway: 172.16.30.254
+  lan_atacante:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.16.66.0/24
+          gateway: 172.16.66.254

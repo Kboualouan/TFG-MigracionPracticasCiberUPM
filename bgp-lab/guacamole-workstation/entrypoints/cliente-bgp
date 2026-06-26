@@ -1,0 +1,6 @@
+#!/bin/bash
+echo "Entrando en el cliente de pruebas"
+echo "Comandos útiles: curl, traceroute, ping y tcpdump"
+echo
+
+exec docker exec -it bgp-cliente /bin/sh

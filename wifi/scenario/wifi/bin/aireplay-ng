@@ -1,0 +1,58 @@
+#!/bin/bash
+ARGS="$*"
+
+if echo "$ARGS" | grep -q -- "--test" && echo "$ARGS" | grep -q -- "-a F0:9F:C2:AA:19:29" && echo "$ARGS" | grep -q -- "-e wifi-wep" && echo "$ARGS" | grep -q "wlan1mon"; then
+cat <<'OUT'
+09:15:01  Waiting for beacon frame (BSSID: F0:9F:C2:AA:19:29) on channel 1
+09:15:02  Trying broadcast probe requests...
+09:15:02  Injection is working!
+09:15:03  Found 1 AP
+
+09:15:03  Trying directed probe requests...
+09:15:03  F0:9F:C2:AA:19:29 - channel: 1 - 'wifi-wep'
+09:15:04  Ping (min/avg/max): 0.453ms/5.418ms/28.651ms Power: -29.00
+09:15:04  30/30: 100%
+OUT
+exit 0
+fi
+
+if echo "$ARGS" | grep -q -- "--fakeauth 10" && echo "$ARGS" | grep -q -- "-a F0:9F:C2:AA:19:29" && echo "$ARGS" | grep -q -- "-e wifi-wep" && echo "$ARGS" | grep -q -- "-h 02:00:00:00:01:00" && echo "$ARGS" | grep -q "wlan1mon"; then
+cat <<'OUT'
+09:18:11  Waiting for beacon frame (BSSID: F0:9F:C2:AA:19:29) on channel 1
+
+09:18:11  Sending Authentication Request (Open System) [ACK]
+09:18:11  Authentication successful
+09:18:11  Sending Association Request [ACK]
+09:18:11  Association successful :-) AID: 1
+
+09:18:21  Sending keep-alive packet
+09:18:31  Sending keep-alive packet
+OUT
+exit 0
+fi
+
+if echo "$ARGS" | grep -q -- "--arpreplay" && echo "$ARGS" | grep -q -- "-b F0:9F:C2:AA:19:29" && echo "$ARGS" | grep -q -- "-h 02:00:00:00:01:00" && echo "$ARGS" | grep -q "wlan1mon"; then
+cat <<'OUT'
+09:22:04  Waiting for beacon frame (BSSID: F0:9F:C2:AA:19:29) on channel 1
+Saving ARP requests in replay_arp-0601-092204.cap
+You should also start airodump-ng to capture replies.
+
+Read 587 packets (got 1 ARP requests), sent 684 packets...
+Read 1240 packets (got 1 ARP requests), sent 1860 packets...
+Read 2411 packets (got 2 ARP requests), sent 4020 packets...
+Read 5032 packets (got 3 ARP requests), sent 9315 packets...
+
+The AP appears to be accepting injected packets.
+Check airodump-ng: the #Data column should increase quickly.
+OUT
+exit 0
+fi
+
+echo "aireplay-ng laboratorio WiFi migrado"
+echo "Este comando no coincide con los comandos esperados de la primera parte WEP."
+echo
+echo "Comandos vÃ¡lidos:"
+echo "  aireplay-ng --test -a F0:9F:C2:AA:19:29 -e wifi-wep wlan1mon"
+echo "  aireplay-ng --fakeauth 10 -a F0:9F:C2:AA:19:29 -e wifi-wep -h 02:00:00:00:01:00 wlan1mon"
+echo "  aireplay-ng --arpreplay -b F0:9F:C2:AA:19:29 -h 02:00:00:00:01:00 wlan1mon"
+exit 1

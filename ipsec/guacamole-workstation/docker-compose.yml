@@ -1,0 +1,11 @@
+﻿services:
+  ipsec-workstation:
+    build: .
+    container_name: ipsec-guac-workstation
+    restart: unless-stopped
+    privileged: true
+    ports:
+      - "5901:5901"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../alumno:/lab

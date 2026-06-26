@@ -1,0 +1,6 @@
+#!/bin/bash
+echo "Entrando en R-ATACANTE — AS 65066"
+echo "Para acceder a FRRouting ejecuta: vtysh"
+echo
+
+exec docker exec -it bgp-r-atacante /bin/bash

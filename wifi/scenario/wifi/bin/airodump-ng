@@ -1,0 +1,45 @@
+#!/bin/bash
+ARGS="$*"
+
+if [ "$ARGS" = "wlan1mon" ]; then
+cat <<'OUT'
+
+ CH  1 ][ Elapsed: 24 s ][ 2026-06-01
+
+ BSSID              PWR  Beacons    #Data, #/s  CH   MB   ENC  CIPHER AUTH ESSID
+
+ F0:9F:C2:AA:19:29  -29      142       87    2   1   54e  WEP  WEP         wifi-wep
+ F0:9F:C2:71:22:12  -41      118       12    0   6   54e  WPA2 CCMP   PSK  wifi-psk
+
+ BSSID              STATION            PWR   Rate    Lost    Frames  Notes
+
+ F0:9F:C2:AA:19:29  02:00:00:00:01:00  -35   54e-54e    0        52
+ F0:9F:C2:71:22:12  02:AA:BB:CC:DD:EE  -43   54e-54e    0        31
+
+OUT
+exit 0
+fi
+
+if echo "$ARGS" | grep -q -- "--bssid F0:9F:C2:AA:19:29" && echo "$ARGS" | grep -q -- "-c 1" && echo "$ARGS" | grep -q "wlan1mon"; then
+touch /lab/wifi/capturas/wifi_wep.cap
+cat <<'OUT'
+
+ CH  1 ][ Elapsed: 48 s ][ 2026-06-01
+
+ BSSID              PWR RXQ  Beacons    #Data, #/s  CH   MB   ENC  CIPHER AUTH ESSID
+
+ F0:9F:C2:AA:19:29  -29 100      312    18472  420   1   54e  WEP  WEP         wifi-wep
+
+ BSSID              STATION            PWR   Rate    Lost    Frames  Notes
+
+ F0:9F:C2:AA:19:29  02:00:00:00:01:00  -31   54e-54e    0      2048
+
+OUT
+exit 0
+fi
+
+echo "Comando no reconocido para esta parte."
+echo "Ejemplos vÃ¡lidos:"
+echo "  airodump-ng wlan1mon"
+echo "  airodump-ng --bssid F0:9F:C2:AA:19:29 -c 1 -w /lab/wifi/capturas/wifi_wep wlan1mon"
+exit 1

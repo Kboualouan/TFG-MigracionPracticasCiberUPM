@@ -1,0 +1,6 @@
+#!/bin/bash
+echo "Entrando en R-CLIENTE — AS 65030"
+echo "Para acceder a FRRouting ejecuta: vtysh"
+echo
+
+exec docker exec -it bgp-r-cliente /bin/bash

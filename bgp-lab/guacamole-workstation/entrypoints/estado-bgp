@@ -1,0 +1,21 @@
+#!/bin/bash
+
+echo "========================================"
+echo " SESIONES BGP EN R-TRANSIT"
+echo "========================================"
+
+docker exec bgp-r-transit vtysh -c "show ip bgp summary"
+
+echo
+echo "========================================"
+echo " TABLA BGP EN R-CLIENTE"
+echo "========================================"
+
+docker exec bgp-r-cliente vtysh -c "show ip bgp"
+
+echo
+echo "========================================"
+echo " SERVIDOR ALCANZADO DESDE EL CLIENTE"
+echo "========================================"
+
+docker exec bgp-cliente curl -s http://10.10.0.10

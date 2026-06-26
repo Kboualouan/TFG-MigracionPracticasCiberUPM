@@ -1,0 +1,8 @@
+# Certificados temporales generados por la validación mTLS
+tls/profesor/certs/*
+!tls/profesor/certs/.gitkeep
+
+# Archivos temporales y del sistema
+Thumbs.db
+.DS_Store
+*.log

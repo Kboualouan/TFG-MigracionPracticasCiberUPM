@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  attacker:
+    image: tfg-wifi-attacker:latest
+    hostname: wifi-attacker
+    command: /bin/sh -c "sleep infinity"
+    volumes:
+      - wifi_captures:/root/captures
+    networks:
+      - wifi_lab
+    deploy:
+      replicas: 1
+
+networks:
+  wifi_lab:
+    driver: overlay
+    attachable: true
+
+volumes:
+  wifi_captures:

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=R-ATACANTE — AS 65066
+Comment=Abrir terminal del router atacante
+Exec=xfce4-terminal --title="R-ATACANTE — AS 65066" --command="/usr/local/bin/r-atacante"
+Icon=utilities-terminal
+Terminal=false
