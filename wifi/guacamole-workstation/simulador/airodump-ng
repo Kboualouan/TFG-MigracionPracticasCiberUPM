@@ -1,4 +1,5 @@
 #!/bin/bash
+
 ARGS="$*"
 
 if [ "$ARGS" = "wlan1mon" ]; then
@@ -20,8 +21,13 @@ OUT
 exit 0
 fi
 
-if echo "$ARGS" | grep -q -- "--bssid F0:9F:C2:AA:19:29" && echo "$ARGS" | grep -q -- "-c 1" && echo "$ARGS" | grep -q "wlan1mon"; then
+if echo "$ARGS" | grep -q -- "--bssid F0:9F:C2:AA:19:29" &&
+   echo "$ARGS" | grep -q -- "-c 1" &&
+   echo "$ARGS" | grep -q -- "-w /lab/wifi/capturas/wifi_wep" &&
+   echo "$ARGS" | grep -q "wlan1mon"; then
+
 touch /lab/wifi/capturas/wifi_wep.cap
+
 cat <<'OUT'
 
  CH  1 ][ Elapsed: 48 s ][ 2026-06-01
@@ -38,8 +44,33 @@ OUT
 exit 0
 fi
 
-echo "Comando no reconocido para esta parte."
-echo "Ejemplos vÃ¡lidos:"
+if echo "$ARGS" | grep -q -- "--bssid F0:9F:C2:71:22:12" &&
+   echo "$ARGS" | grep -q -- "-c 6" &&
+   echo "$ARGS" | grep -q -- "-w /lab/wifi/capturas/wifi_wpa" &&
+   echo "$ARGS" | grep -q "wlan1mon"; then
+
+touch /lab/wifi/capturas/wifi_wpa.cap
+
+cat <<'OUT'
+
+ CH  6 ][ Elapsed: 36 s ][ 2026-06-01 ][ WPA handshake: F0:9F:C2:71:22:12
+
+ BSSID              PWR RXQ  Beacons    #Data, #/s  CH   MB   ENC  CIPHER AUTH ESSID
+
+ F0:9F:C2:71:22:12  -40 100      287       42    1   6   54e  WPA2 CCMP   PSK  wifi-psk
+
+ BSSID              STATION            PWR   Rate    Lost    Frames  Notes
+
+ F0:9F:C2:71:22:12  02:AA:BB:CC:DD:EE  -39   54e-54e    0       116  EAPOL
+
+OUT
+exit 0
+fi
+
+echo "Comando no reconocido."
+echo
+echo "Ejemplos validos:"
 echo "  airodump-ng wlan1mon"
 echo "  airodump-ng --bssid F0:9F:C2:AA:19:29 -c 1 -w /lab/wifi/capturas/wifi_wep wlan1mon"
+echo "  airodump-ng --bssid F0:9F:C2:71:22:12 -c 6 -w /lab/wifi/capturas/wifi_wpa wlan1mon"
 exit 1

@@ -21,6 +21,16 @@ OUT
 exit 0
 fi
 
+if [ "$1" = "check" ] && [ "$2" = "kill" ]; then
+cat <<'OUT'
+Killing these processes:
+
+    PID Name
+    641 NetworkManager
+OUT
+exit 0
+fi
+
 if [ "$1" = "check" ]; then
 cat <<'OUT'
 Found 1 processes that could cause trouble.
@@ -31,12 +41,10 @@ OUT
 exit 0
 fi
 
-if [ "$1" = "check" ] && [ "$2" = "kill" ]; then
-echo "Killing these processes:"
-echo "PID Name"
-echo "641 NetworkManager"
-exit 0
-fi
-
-echo "Uso simulado correcto: airmon-ng start wlan1"
+echo "Comando no reconocido."
+echo
+echo "Ejemplos validos:"
+echo "  airmon-ng start wlan1"
+echo "  airmon-ng check"
+echo "  airmon-ng check kill"
 exit 1

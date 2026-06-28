@@ -1,0 +1,65 @@
+#!/bin/bash
+
+ARGS="$*"
+
+if echo "$ARGS" | grep -q "/lab/wifi/capturas/wifi_wep.cap"; then
+cat <<'OUT'
+Opening /lab/wifi/capturas/wifi_wep.cap
+Read 18472 packets.
+
+   #  BSSID              ESSID                     Encryption
+
+   1  F0:9F:C2:AA:19:29  wifi-wep                  WEP (18472 IVs)
+
+Choosing first network as target.
+
+Opening /lab/wifi/capturas/wifi_wep.cap
+Attack will be restarted every 5000 captured IVs.
+
+                               Aircrack-ng 1.7
+
+                 [00:00:03] Tested 148 keys (got 18472 IVs)
+
+   KB    depth   byte(vote)
+    0    0/  1   AA(16384) AB(1024) AC(512)
+    1    0/  1   BB(15872) BC(1024) BD(512)
+    2    0/  1   CC(15872) CD(1024) CE(512)
+
+                    KEY FOUND! [ AA:BB:CC:DD:EE ]
+
+        Decrypted correctly: 100%
+OUT
+exit 0
+fi
+
+if echo "$ARGS" | grep -q "/lab/wifi/capturas/wifi_wpa.cap" &&
+   echo "$ARGS" | grep -q "/lab/wifi/diccionarios/diccionario_wifi.txt"; then
+cat <<'OUT'
+Opening /lab/wifi/capturas/wifi_wpa.cap
+Reading packets, please wait...
+
+                                 Aircrack-ng 1.7
+
+      [00:00:04] 7/7 keys tested (1855.25 k/s)
+
+      Time left: 0 seconds                                      100.00%
+
+                           KEY FOUND! [ starwars1 ]
+
+      Master Key     : 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF 00
+                       12 34 56 78 90 AB CD EF 11 22 33 44 55 66 77 88
+
+      Transient Key  : AA BB CC DD EE FF 00 11 22 33 44 55 66 77 88 99
+                       00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF
+
+      EAPOL HMAC     : 4A 6F 8D 9C 2B 1E 77 20 10 AA 8C 92 45 73 19 01
+OUT
+exit 0
+fi
+
+echo "Comando no reconocido."
+echo
+echo "Ejemplos validos:"
+echo "  aircrack-ng /lab/wifi/capturas/wifi_wep.cap"
+echo "  aircrack-ng -w /lab/wifi/diccionarios/diccionario_wifi.txt /lab/wifi/capturas/wifi_wpa.cap"
+exit 1

@@ -8,4 +8,4 @@ services:
       - "5903:5901"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ../scenario:/lab
+      - ../alumno:/lab

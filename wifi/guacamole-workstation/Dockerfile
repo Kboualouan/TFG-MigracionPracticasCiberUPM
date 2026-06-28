@@ -55,6 +55,18 @@ Terminal=false\n\
 Categories=System;\n\
 ' > /root/Desktop/Terminal-WiFi.desktop && chmod +x /root/Desktop/Terminal-WiFi.desktop
 
+# Instalar herramientas WiFi simuladas
+COPY simulador/airmon-ng /usr/local/bin/airmon-ng
+COPY simulador/airodump-ng /usr/local/bin/airodump-ng
+COPY simulador/aireplay-ng /usr/local/bin/aireplay-ng
+COPY simulador/aircrack-ng /usr/local/bin/aircrack-ng
+
+RUN chmod +x \
+    /usr/local/bin/airmon-ng \
+    /usr/local/bin/airodump-ng \
+    /usr/local/bin/aireplay-ng \
+    /usr/local/bin/aircrack-ng
+
 WORKDIR /lab
 
 CMD ["/start-vnc.sh"]

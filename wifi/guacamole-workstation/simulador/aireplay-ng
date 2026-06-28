@@ -1,7 +1,12 @@
 #!/bin/bash
+
 ARGS="$*"
 
-if echo "$ARGS" | grep -q -- "--test" && echo "$ARGS" | grep -q -- "-a F0:9F:C2:AA:19:29" && echo "$ARGS" | grep -q -- "-e wifi-wep" && echo "$ARGS" | grep -q "wlan1mon"; then
+if echo "$ARGS" | grep -q -- "--test" &&
+   echo "$ARGS" | grep -q -- "-a F0:9F:C2:AA:19:29" &&
+   echo "$ARGS" | grep -q -- "-e wifi-wep" &&
+   echo "$ARGS" | grep -q "wlan1mon"; then
+
 cat <<'OUT'
 09:15:01  Waiting for beacon frame (BSSID: F0:9F:C2:AA:19:29) on channel 1
 09:15:02  Trying broadcast probe requests...
@@ -13,10 +18,16 @@ cat <<'OUT'
 09:15:04  Ping (min/avg/max): 0.453ms/5.418ms/28.651ms Power: -29.00
 09:15:04  30/30: 100%
 OUT
+
 exit 0
 fi
 
-if echo "$ARGS" | grep -q -- "--fakeauth 10" && echo "$ARGS" | grep -q -- "-a F0:9F:C2:AA:19:29" && echo "$ARGS" | grep -q -- "-e wifi-wep" && echo "$ARGS" | grep -q -- "-h 02:00:00:00:01:00" && echo "$ARGS" | grep -q "wlan1mon"; then
+if echo "$ARGS" | grep -q -- "--fakeauth 10" &&
+   echo "$ARGS" | grep -q -- "-a F0:9F:C2:AA:19:29" &&
+   echo "$ARGS" | grep -q -- "-e wifi-wep" &&
+   echo "$ARGS" | grep -q -- "-h 02:00:00:00:01:00" &&
+   echo "$ARGS" | grep -q "wlan1mon"; then
+
 cat <<'OUT'
 09:18:11  Waiting for beacon frame (BSSID: F0:9F:C2:AA:19:29) on channel 1
 
@@ -28,10 +39,15 @@ cat <<'OUT'
 09:18:21  Sending keep-alive packet
 09:18:31  Sending keep-alive packet
 OUT
+
 exit 0
 fi
 
-if echo "$ARGS" | grep -q -- "--arpreplay" && echo "$ARGS" | grep -q -- "-b F0:9F:C2:AA:19:29" && echo "$ARGS" | grep -q -- "-h 02:00:00:00:01:00" && echo "$ARGS" | grep -q "wlan1mon"; then
+if echo "$ARGS" | grep -q -- "--arpreplay" &&
+   echo "$ARGS" | grep -q -- "-b F0:9F:C2:AA:19:29" &&
+   echo "$ARGS" | grep -q -- "-h 02:00:00:00:01:00" &&
+   echo "$ARGS" | grep -q "wlan1mon"; then
+
 cat <<'OUT'
 09:22:04  Waiting for beacon frame (BSSID: F0:9F:C2:AA:19:29) on channel 1
 Saving ARP requests in replay_arp-0601-092204.cap
@@ -45,14 +61,34 @@ Read 5032 packets (got 3 ARP requests), sent 9315 packets...
 The AP appears to be accepting injected packets.
 Check airodump-ng: the #Data column should increase quickly.
 OUT
+
 exit 0
 fi
 
-echo "aireplay-ng laboratorio WiFi migrado"
-echo "Este comando no coincide con los comandos esperados de la primera parte WEP."
+if echo "$ARGS" | grep -q -- "--deauth 15" &&
+   echo "$ARGS" | grep -q -- "-a F0:9F:C2:71:22:12" &&
+   echo "$ARGS" | grep -q "wlan1mon"; then
+
+cat <<'OUT'
+09:28:14  Waiting for beacon frame (BSSID: F0:9F:C2:71:22:12) on channel 6
+09:28:14  Sending 64 directed DeAuth (code 7). STMAC: [02:AA:BB:CC:DD:EE] [ 0|64 ACKs]
+09:28:15  Sending 64 directed DeAuth (code 7). STMAC: [02:AA:BB:CC:DD:EE] [ 0|64 ACKs]
+09:28:16  Sending 64 directed DeAuth (code 7). STMAC: [02:AA:BB:CC:DD:EE] [ 0|64 ACKs]
+09:28:17  Sending 64 directed DeAuth (code 7). STMAC: [02:AA:BB:CC:DD:EE] [ 0|64 ACKs]
+09:28:18  Sending 64 directed DeAuth (code 7). STMAC: [02:AA:BB:CC:DD:EE] [ 0|64 ACKs]
+
+Ataque de desautenticacion completado.
+Vuelve a consultar airodump-ng para comprobar el handshake WPA.
+OUT
+
+exit 0
+fi
+
+echo "Comando no reconocido."
 echo
-echo "Comandos vÃ¡lidos:"
+echo "Ejemplos validos:"
 echo "  aireplay-ng --test -a F0:9F:C2:AA:19:29 -e wifi-wep wlan1mon"
 echo "  aireplay-ng --fakeauth 10 -a F0:9F:C2:AA:19:29 -e wifi-wep -h 02:00:00:00:01:00 wlan1mon"
 echo "  aireplay-ng --arpreplay -b F0:9F:C2:AA:19:29 -h 02:00:00:00:01:00 wlan1mon"
+echo "  aireplay-ng --deauth 15 -a F0:9F:C2:71:22:12 wlan1mon"
 exit 1
