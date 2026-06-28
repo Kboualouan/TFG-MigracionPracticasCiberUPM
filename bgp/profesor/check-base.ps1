@@ -1,3 +1,7 @@
+$ErrorActionPreference = "Stop"
+
+Set-Location (Split-Path -Parent $PSScriptRoot)
+
 Write-Host "=== CONTENEDORES ===" -ForegroundColor Cyan
 docker compose ps
 

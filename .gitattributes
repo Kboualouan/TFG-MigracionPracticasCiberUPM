@@ -12,3 +12,7 @@ wifi/guacamole-workstation/simulador/* text eol=lf
 Dockerfile text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
+# Práctica BGP: archivos usados dentro de contenedores Linux
+bgp/configs/** text eol=lf
+bgp/guacamole-workstation/entrypoints/** text eol=lf
+bgp/guacamole-workstation/start-vnc.sh text eol=lf

@@ -163,7 +163,6 @@ services:
       - "5904:5901"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./scenario:/lab/bgp
     restart: unless-stopped
     
 networks:
