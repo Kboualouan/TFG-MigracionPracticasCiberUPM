@@ -387,38 +387,21 @@ docker compose down
 
 # 10. Integración con Apache Guacamole
 
-Las estaciones de trabajo exponen un servicio VNC y pueden integrarse en Apache Guacamole para permitir el acceso desde el navegador.
+Las estaciones gráficas de las prácticas exponen un servicio VNC y están preparadas para integrarse con Apache Guacamole.
 
-El puerto publicado por cada estación puede consultarse desde la carpeta correspondiente mediante:
+Apache Guacamole no se incluye en este repositorio.
+
+Si se conserva la instalación y la base de datos de Guacamole utilizadas durante el desarrollo, las conexiones existentes pueden seguir utilizándose sin necesidad de configurarlas de nuevo.
+
+En una instalación nueva será necesario crear una conexión VNC para cada estación gráfica utilizando el host y el puerto publicados por Docker Compose.
+
+El puerto correspondiente puede consultarse desde la carpeta de la estación mediante:
 
 ```powershell
 docker compose ps
 ```
 
-También puede obtenerse de forma explícita con:
-
-```powershell
-docker compose port NOMBRE_DEL_SERVICIO 5901
-```
-
-En Guacamole debe crearse una conexión de tipo VNC para cada estación.
-
-Cuando Guacamole se ejecuta dentro de Docker, una configuración habitual es:
-
-```text
-Protocolo: VNC
-Hostname: host.docker.internal
-Puerto: puerto publicado por Docker Compose
-```
-
-Cuando Guacamole se ejecuta directamente en el equipo anfitrión, puede utilizarse:
-
-```text
-Hostname: localhost
-```
-
-Las credenciales VNC deben coincidir con las configuradas en la estación correspondiente.
-
+La integración con CappTheFlag/ESCAPP depende de que las conexiones de Guacamole asociadas a las prácticas estén disponibles.
 
 ---
 
